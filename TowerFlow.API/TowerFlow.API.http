@@ -1,0 +1,6 @@
+@TowerFlow.API_HostAddress = http://localhost:5131
+
+GET {{TowerFlow.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
