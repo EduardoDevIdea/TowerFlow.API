@@ -9,11 +9,14 @@ public class TowerFlowDbContext : DbContext
         : base(options) { }
 
     public DbSet<Condominio> Condominios { get; set; }
+    public DbSet<Usuario> Usuarios { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
+
+        //===== CONDOMINIO Configuração =====
         modelBuilder.Entity<Condominio>(entity =>
         {
             entity.ToTable("Condominios");
@@ -34,7 +37,7 @@ public class TowerFlowDbContext : DbContext
             entity.Property(e => e.DataHoraCadastro).IsRequired();
         });
 
-        // Seed: Condomínio X e Y
+        // CONDOMINIO SEED: Condomínio X e Y
         modelBuilder.Entity<Condominio>().HasData(
             new Condominio
             {
@@ -67,6 +70,85 @@ public class TowerFlowDbContext : DbContext
                 Cidade = "Rio de Janeiro",
                 Estado = "RJ",
                 DataHoraCadastro = new DateTime(2026, 1, 1, 0, 0, 0)
+            }
+        );
+
+
+        //===== USUARIO Configuração =====
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.ToTable("Usuarios");
+            entity.HasKey(e => e.IdUsuario);
+            entity.Property(e => e.Nome).IsRequired().HasMaxLength(100);
+            entity.Property(e => e.Sobrenome).IsRequired().HasMaxLength(100);
+            entity.Property(e => e.CpfCnpj).IsRequired().HasMaxLength(18);
+            entity.HasIndex(e => e.CpfCnpj).IsUnique();
+            entity.Property(e => e.Email).IsRequired().HasMaxLength(200);
+            entity.HasIndex(e => e.Email).IsUnique();
+            entity.Property(e => e.SenhaHash).IsRequired().HasMaxLength(100);
+            entity.Property(e => e.Papel).IsRequired().HasMaxLength(20);
+            entity.HasOne(e => e.Condominio)
+                  .WithMany()
+                  .HasForeignKey(e => e.IdCondominio)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // USUARIO SEED - 1 Usuario suporte, 2 Usuarios para cada condominio (1 administrador e 1 portaria).
+        modelBuilder.Entity<Usuario>().HasData(
+            new Usuario { 
+                IdUsuario = 1, 
+                IdCondominio = null, 
+                Nome = "Suporte", 
+                Sobrenome = "X", 
+                CpfCnpj = "00.000.000/0001-00", 
+                Email = "suporte@x.com", 
+                SenhaHash = "$2a$11$0AKVpkUDPzZpYDKjS0PACuV6LVK6J2pgqPAff0q9zXqobB37QMu1e", 
+                Ativo = true, 
+                Papel = "suporte" 
+            },
+            new Usuario { 
+                IdUsuario = 2, 
+                IdCondominio = 1, 
+                Nome = "Admin", 
+                Sobrenome = "X", 
+                CpfCnpj = "11.111.111/0001-11", 
+                Email = "administrador@x.com", 
+                SenhaHash = "$2a$11$SJVuTrsZDn1X6a0iN8uOYet/j1R5RUDJ6t1Kd1X0Ev7U9h3seLa7W", 
+                Ativo = true, 
+                Papel = "administrador" 
+            },
+            new Usuario { 
+                IdUsuario = 3, 
+                IdCondominio = 1, 
+                Nome = "Portaria", 
+                Sobrenome = "X", 
+                CpfCnpj = "22.222.222/0001-22", 
+                Email = "portaria@x.com", 
+                SenhaHash = "$2a$11$9HsZDP9IMz4J49z8eXQIEu0Ll0g1y1eBiFiLovZY5P78/3ufWqSQy", 
+                Ativo = true, 
+                Papel = "portaria" 
+            },
+            new Usuario { 
+                IdUsuario = 4, 
+                IdCondominio = 2, 
+                Nome = "Admin", 
+                Sobrenome = "Y", 
+                CpfCnpj = "33.333.333/0001-33", 
+                Email = "administrador@y.com", 
+                SenhaHash = "$2a$11$SJVuTrsZDn1X6a0iN8uOYet/j1R5RUDJ6t1Kd1X0Ev7U9h3seLa7W", 
+                Ativo = true, 
+                Papel = "administrador" 
+            },
+            new Usuario { 
+                IdUsuario = 5, 
+                IdCondominio = 2, 
+                Nome = "Portaria", 
+                Sobrenome = "Y", 
+                CpfCnpj = "44.444.444/0001-44", 
+                Email = "portaria@y.com", 
+                SenhaHash = "$2a$11$9HsZDP9IMz4J49z8eXQIEu0Ll0g1y1eBiFiLovZY5P78/3ufWqSQy", 
+                Ativo = true, 
+                Papel = "portaria" 
             }
         );
     }

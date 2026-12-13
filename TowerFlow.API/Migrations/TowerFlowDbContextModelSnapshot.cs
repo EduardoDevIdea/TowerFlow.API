@@ -139,6 +139,134 @@ namespace TowerFlow.API.Migrations
                             TelefonePortaria = "(21) 2222-2223"
                         });
                 });
+
+            modelBuilder.Entity("TowerFlow.API.Models.Usuario", b =>
+                {
+                    b.Property<int>("IdUsuario")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("IdUsuario"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("CpfCnpj")
+                        .IsRequired()
+                        .HasMaxLength(18)
+                        .HasColumnType("varchar(18)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int?>("IdCondominio")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Papel")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("SenhaHash")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Sobrenome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("IdUsuario");
+
+                    b.HasIndex("CpfCnpj")
+                        .IsUnique();
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("IdCondominio");
+
+                    b.ToTable("Usuarios", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IdUsuario = 1,
+                            Ativo = true,
+                            CpfCnpj = "00.000.000/0001-00",
+                            Email = "suporte@x.com",
+                            Nome = "Suporte",
+                            Papel = "suporte",
+                            SenhaHash = "$2a$11$0AKVpkUDPzZpYDKjS0PACuV6LVK6J2pgqPAff0q9zXqobB37QMu1e",
+                            Sobrenome = "X"
+                        },
+                        new
+                        {
+                            IdUsuario = 2,
+                            Ativo = true,
+                            CpfCnpj = "11.111.111/0001-11",
+                            Email = "administrador@x.com",
+                            IdCondominio = 1,
+                            Nome = "Admin",
+                            Papel = "administrador",
+                            SenhaHash = "$2a$11$SJVuTrsZDn1X6a0iN8uOYet/j1R5RUDJ6t1Kd1X0Ev7U9h3seLa7W",
+                            Sobrenome = "X"
+                        },
+                        new
+                        {
+                            IdUsuario = 3,
+                            Ativo = true,
+                            CpfCnpj = "22.222.222/0001-22",
+                            Email = "portaria@x.com",
+                            IdCondominio = 1,
+                            Nome = "Portaria",
+                            Papel = "portaria",
+                            SenhaHash = "$2a$11$9HsZDP9IMz4J49z8eXQIEu0Ll0g1y1eBiFiLovZY5P78/3ufWqSQy",
+                            Sobrenome = "X"
+                        },
+                        new
+                        {
+                            IdUsuario = 4,
+                            Ativo = true,
+                            CpfCnpj = "33.333.333/0001-33",
+                            Email = "administrador@y.com",
+                            IdCondominio = 2,
+                            Nome = "Admin",
+                            Papel = "administrador",
+                            SenhaHash = "$2a$11$SJVuTrsZDn1X6a0iN8uOYet/j1R5RUDJ6t1Kd1X0Ev7U9h3seLa7W",
+                            Sobrenome = "Y"
+                        },
+                        new
+                        {
+                            IdUsuario = 5,
+                            Ativo = true,
+                            CpfCnpj = "44.444.444/0001-44",
+                            Email = "portaria@y.com",
+                            IdCondominio = 2,
+                            Nome = "Portaria",
+                            Papel = "portaria",
+                            SenhaHash = "$2a$11$9HsZDP9IMz4J49z8eXQIEu0Ll0g1y1eBiFiLovZY5P78/3ufWqSQy",
+                            Sobrenome = "Y"
+                        });
+                });
+
+            modelBuilder.Entity("TowerFlow.API.Models.Usuario", b =>
+                {
+                    b.HasOne("TowerFlow.API.Models.Condominio", "Condominio")
+                        .WithMany()
+                        .HasForeignKey("IdCondominio")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Condominio");
+                });
 #pragma warning restore 612, 618
         }
     }
