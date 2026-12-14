@@ -1,8 +1,11 @@
-using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System.Text;
 using TowerFlow.API.Data;
+using TowerFlow.API.Middlewares;
+using TowerFlow.API.Repositories;
+using TowerFlow.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +36,14 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
+// Registros de serviços do Condomínio
+builder.Services.AddScoped<ICondominioRepository, CondominioRepository>();
+builder.Services.AddScoped<ICondominioService, CondominioService>();
+
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -42,6 +53,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseExceptionHandler();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
