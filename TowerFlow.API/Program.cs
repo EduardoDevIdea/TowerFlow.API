@@ -43,6 +43,10 @@ builder.Services.AddProblemDetails();
 builder.Services.AddScoped<ICondominioRepository, CondominioRepository>();
 builder.Services.AddScoped<ICondominioService, CondominioService>();
 
+// Registros de serviços do Usuário
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+
 
 var app = builder.Build();
 
@@ -52,7 +56,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection(); comentado para evitar erro de direcionamento, pois os testes estão sendo feitos em http porque o visual está disparando erro de exceção com depuração que para a aplicação sem permitir que a resposta chegue ao cliente (postman) travando tudo.
 app.UseExceptionHandler();
 app.UseAuthentication();
 app.UseAuthorization();

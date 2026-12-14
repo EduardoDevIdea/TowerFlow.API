@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using TowerFlow.API.Exceptions;
 
 namespace TowerFlow.API.Middlewares;
 
@@ -34,6 +35,11 @@ public class GlobalExceptionHandler : IExceptionHandler
             case UnauthorizedAccessException:
                 problemDetails.Status = StatusCodes.Status401Unauthorized;
                 problemDetails.Title = "Não autorizado";
+                problemDetails.Detail = exception.Message;
+                break;
+            case BusinessRuleException:
+                problemDetails.Status = StatusCodes.Status422UnprocessableEntity;
+                problemDetails.Title = "Regra de negócio violada";
                 problemDetails.Detail = exception.Message;
                 break;
             default:
