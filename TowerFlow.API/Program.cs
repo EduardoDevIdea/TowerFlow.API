@@ -47,6 +47,13 @@ builder.Services.AddScoped<ICondominioService, CondominioService>();
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 
+// Registro de serviços de Pessoa
+//AddHttpContextAccessor() é obrigatório para que o TenantProvider consiga ler o HttpContext .
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ITenantProvider, TenantProvider>();
+builder.Services.AddScoped<IPessoaRepository, PessoaRepository>();
+builder.Services.AddScoped<IPessoaService, PessoaService>();
+
 
 var app = builder.Build();
 

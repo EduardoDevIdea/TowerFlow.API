@@ -140,6 +140,2143 @@ namespace TowerFlow.API.Migrations
                         });
                 });
 
+            modelBuilder.Entity("TowerFlow.API.Models.Pessoa", b =>
+                {
+                    b.Property<int>("IdPessoa")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("IdPessoa"));
+
+                    b.Property<string>("CpfCnpj")
+                        .IsRequired()
+                        .HasMaxLength(18)
+                        .HasColumnType("varchar(18)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int>("IdCondominio")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Morador")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<bool>("Proprietario")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("Sindico")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Sobrenome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Telefone")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.HasKey("IdPessoa");
+
+                    b.HasIndex("IdCondominio", "CpfCnpj")
+                        .IsUnique();
+
+                    b.HasIndex("IdCondominio", "Email")
+                        .IsUnique();
+
+                    b.ToTable("Pessoas", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IdPessoa = 1,
+                            CpfCnpj = "002.212.569-24",
+                            Email = "gabriela.santos.X2@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Gabriela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 93363-7518"
+                        },
+                        new
+                        {
+                            IdPessoa = 2,
+                            CpfCnpj = "003.784.310-32",
+                            Email = "felipe.santos.X3@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 95549-3881"
+                        },
+                        new
+                        {
+                            IdPessoa = 3,
+                            CpfCnpj = "004.565.131-82",
+                            Email = "daniel.oliveira.X4@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 96194-4576"
+                        },
+                        new
+                        {
+                            IdPessoa = 4,
+                            CpfCnpj = "005.733.833-58",
+                            Email = "bruno.silva.X5@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 91397-7399"
+                        },
+                        new
+                        {
+                            IdPessoa = 5,
+                            CpfCnpj = "006.722.564-26",
+                            Email = "bruno.almeida.X6@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 91373-3773"
+                        },
+                        new
+                        {
+                            IdPessoa = 6,
+                            CpfCnpj = "007.103.581-81",
+                            Email = "felipe.rodrigues.X7@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 97734-4460"
+                        },
+                        new
+                        {
+                            IdPessoa = 7,
+                            CpfCnpj = "008.145.802-65",
+                            Email = "bruno.silva.X8@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 92036-3249"
+                        },
+                        new
+                        {
+                            IdPessoa = 8,
+                            CpfCnpj = "009.682.229-13",
+                            Email = "henrique.oliveira.X9@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 96440-5642"
+                        },
+                        new
+                        {
+                            IdPessoa = 9,
+                            CpfCnpj = "010.735.664-29",
+                            Email = "ana.lima.X10@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 91119-4286"
+                        },
+                        new
+                        {
+                            IdPessoa = 10,
+                            CpfCnpj = "011.745.163-51",
+                            Email = "carla.silva.X11@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Carla",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 91108-8179"
+                        },
+                        new
+                        {
+                            IdPessoa = 11,
+                            CpfCnpj = "012.549.108-83",
+                            Email = "eduarda.pereira.X12@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 91116-1027"
+                        },
+                        new
+                        {
+                            IdPessoa = 12,
+                            CpfCnpj = "013.131.921-92",
+                            Email = "ana.costa.X13@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 95150-4377"
+                        },
+                        new
+                        {
+                            IdPessoa = 13,
+                            CpfCnpj = "014.435.227-48",
+                            Email = "gabriela.silva.X14@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Gabriela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 98129-5790"
+                        },
+                        new
+                        {
+                            IdPessoa = 14,
+                            CpfCnpj = "015.915.627-75",
+                            Email = "eduarda.oliveira.X15@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 91174-8934"
+                        },
+                        new
+                        {
+                            IdPessoa = 15,
+                            CpfCnpj = "016.738.245-19",
+                            Email = "joão.souza.X16@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "João",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 95068-3998"
+                        },
+                        new
+                        {
+                            IdPessoa = 16,
+                            CpfCnpj = "017.221.293-62",
+                            Email = "henrique.santos.X17@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 95615-9882"
+                        },
+                        new
+                        {
+                            IdPessoa = 17,
+                            CpfCnpj = "018.742.360-59",
+                            Email = "henrique.costa.X18@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 99907-6856"
+                        },
+                        new
+                        {
+                            IdPessoa = 18,
+                            CpfCnpj = "019.935.124-29",
+                            Email = "ana.souza.X19@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 93388-1346"
+                        },
+                        new
+                        {
+                            IdPessoa = 19,
+                            CpfCnpj = "020.479.184-98",
+                            Email = "carla.pereira.X20@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Carla",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 92092-1954"
+                        },
+                        new
+                        {
+                            IdPessoa = 20,
+                            CpfCnpj = "021.775.842-10",
+                            Email = "daniel.souza.X21@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 91378-8563"
+                        },
+                        new
+                        {
+                            IdPessoa = 21,
+                            CpfCnpj = "022.932.859-34",
+                            Email = "isabela.oliveira.X22@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Isabela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 95907-6709"
+                        },
+                        new
+                        {
+                            IdPessoa = 22,
+                            CpfCnpj = "023.367.264-12",
+                            Email = "gabriela.santos.X23@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Gabriela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 93077-9400"
+                        },
+                        new
+                        {
+                            IdPessoa = 23,
+                            CpfCnpj = "024.221.894-26",
+                            Email = "joão.ferreira.X24@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "João",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 93652-6039"
+                        },
+                        new
+                        {
+                            IdPessoa = 24,
+                            CpfCnpj = "025.209.637-44",
+                            Email = "felipe.ferreira.X25@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 98927-5003"
+                        },
+                        new
+                        {
+                            IdPessoa = 25,
+                            CpfCnpj = "026.516.588-94",
+                            Email = "daniel.almeida.X26@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 98292-2154"
+                        },
+                        new
+                        {
+                            IdPessoa = 26,
+                            CpfCnpj = "027.263.945-74",
+                            Email = "bruno.silva.X27@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Bruno",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 94635-6316"
+                        },
+                        new
+                        {
+                            IdPessoa = 27,
+                            CpfCnpj = "028.918.966-89",
+                            Email = "eduarda.santos.X28@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Eduarda",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 92553-4004"
+                        },
+                        new
+                        {
+                            IdPessoa = 28,
+                            CpfCnpj = "029.947.839-76",
+                            Email = "felipe.costa.X29@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 93524-4056"
+                        },
+                        new
+                        {
+                            IdPessoa = 29,
+                            CpfCnpj = "030.322.898-69",
+                            Email = "felipe.rodrigues.X30@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 92705-3493"
+                        },
+                        new
+                        {
+                            IdPessoa = 30,
+                            CpfCnpj = "031.675.173-47",
+                            Email = "carla.rodrigues.X31@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Carla",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 98245-8919"
+                        },
+                        new
+                        {
+                            IdPessoa = 31,
+                            CpfCnpj = "032.947.519-89",
+                            Email = "henrique.almeida.X32@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 99721-2405"
+                        },
+                        new
+                        {
+                            IdPessoa = 32,
+                            CpfCnpj = "033.670.550-73",
+                            Email = "felipe.oliveira.X33@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 91999-8253"
+                        },
+                        new
+                        {
+                            IdPessoa = 33,
+                            CpfCnpj = "034.747.280-57",
+                            Email = "daniel.pereira.X34@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 98096-6235"
+                        },
+                        new
+                        {
+                            IdPessoa = 34,
+                            CpfCnpj = "035.147.150-29",
+                            Email = "bruno.almeida.X35@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Bruno",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 93822-2543"
+                        },
+                        new
+                        {
+                            IdPessoa = 35,
+                            CpfCnpj = "036.892.522-42",
+                            Email = "carla.oliveira.X36@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Carla",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 95083-7869"
+                        },
+                        new
+                        {
+                            IdPessoa = 36,
+                            CpfCnpj = "037.419.870-37",
+                            Email = "gabriela.almeida.X37@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Gabriela",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 92651-9441"
+                        },
+                        new
+                        {
+                            IdPessoa = 37,
+                            CpfCnpj = "038.448.959-16",
+                            Email = "felipe.costa.X38@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Felipe",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 95239-8924"
+                        },
+                        new
+                        {
+                            IdPessoa = 38,
+                            CpfCnpj = "039.892.900-11",
+                            Email = "daniel.almeida.X39@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 93684-6221"
+                        },
+                        new
+                        {
+                            IdPessoa = 39,
+                            CpfCnpj = "040.469.708-68",
+                            Email = "ana.rodrigues.X40@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 99860-3665"
+                        },
+                        new
+                        {
+                            IdPessoa = 40,
+                            CpfCnpj = "041.127.406-68",
+                            Email = "joão.ferreira.X41@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "João",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 91383-7167"
+                        },
+                        new
+                        {
+                            IdPessoa = 41,
+                            CpfCnpj = "042.409.296-63",
+                            Email = "felipe.souza.X42@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Felipe",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 96792-6448"
+                        },
+                        new
+                        {
+                            IdPessoa = 42,
+                            CpfCnpj = "043.189.222-84",
+                            Email = "daniel.costa.X43@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 93617-9809"
+                        },
+                        new
+                        {
+                            IdPessoa = 43,
+                            CpfCnpj = "044.620.415-23",
+                            Email = "daniel.silva.X44@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 92648-6794"
+                        },
+                        new
+                        {
+                            IdPessoa = 44,
+                            CpfCnpj = "045.262.689-27",
+                            Email = "bruno.almeida.X45@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 96776-6871"
+                        },
+                        new
+                        {
+                            IdPessoa = 45,
+                            CpfCnpj = "046.653.478-48",
+                            Email = "isabela.souza.X46@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 92757-8113"
+                        },
+                        new
+                        {
+                            IdPessoa = 46,
+                            CpfCnpj = "047.704.469-68",
+                            Email = "felipe.pereira.X47@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 99771-7269"
+                        },
+                        new
+                        {
+                            IdPessoa = 47,
+                            CpfCnpj = "048.585.830-71",
+                            Email = "carla.souza.X48@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Carla",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 93855-6302"
+                        },
+                        new
+                        {
+                            IdPessoa = 48,
+                            CpfCnpj = "049.989.551-86",
+                            Email = "henrique.lima.X49@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 91372-4719"
+                        },
+                        new
+                        {
+                            IdPessoa = 49,
+                            CpfCnpj = "050.605.465-10",
+                            Email = "eduarda.santos.X50@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 99576-5151"
+                        },
+                        new
+                        {
+                            IdPessoa = 50,
+                            CpfCnpj = "051.742.472-18",
+                            Email = "daniel.lima.X51@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 92695-8171"
+                        },
+                        new
+                        {
+                            IdPessoa = 51,
+                            CpfCnpj = "052.944.550-28",
+                            Email = "eduarda.almeida.X52@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 99524-8945"
+                        },
+                        new
+                        {
+                            IdPessoa = 52,
+                            CpfCnpj = "053.857.554-38",
+                            Email = "gabriela.costa.X53@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Gabriela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 91568-1981"
+                        },
+                        new
+                        {
+                            IdPessoa = 53,
+                            CpfCnpj = "054.926.611-23",
+                            Email = "joão.costa.X54@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "João",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 94394-2207"
+                        },
+                        new
+                        {
+                            IdPessoa = 54,
+                            CpfCnpj = "055.104.686-11",
+                            Email = "daniel.santos.X55@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 93118-9248"
+                        },
+                        new
+                        {
+                            IdPessoa = 55,
+                            CpfCnpj = "056.458.637-21",
+                            Email = "isabela.rodrigues.X56@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 98130-3595"
+                        },
+                        new
+                        {
+                            IdPessoa = 56,
+                            CpfCnpj = "057.100.685-18",
+                            Email = "felipe.silva.X57@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 95772-8079"
+                        },
+                        new
+                        {
+                            IdPessoa = 57,
+                            CpfCnpj = "058.910.708-89",
+                            Email = "felipe.ferreira.X58@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 94169-4637"
+                        },
+                        new
+                        {
+                            IdPessoa = 58,
+                            CpfCnpj = "059.859.946-82",
+                            Email = "isabela.ferreira.X59@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 96963-1802"
+                        },
+                        new
+                        {
+                            IdPessoa = 59,
+                            CpfCnpj = "060.862.267-73",
+                            Email = "henrique.almeida.X60@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 99695-8255"
+                        },
+                        new
+                        {
+                            IdPessoa = 60,
+                            CpfCnpj = "061.915.275-34",
+                            Email = "isabela.lima.X61@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 98384-4242"
+                        },
+                        new
+                        {
+                            IdPessoa = 61,
+                            CpfCnpj = "062.925.153-85",
+                            Email = "felipe.almeida.X62@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 94127-8649"
+                        },
+                        new
+                        {
+                            IdPessoa = 62,
+                            CpfCnpj = "063.977.218-88",
+                            Email = "daniel.santos.X63@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 95610-9714"
+                        },
+                        new
+                        {
+                            IdPessoa = 63,
+                            CpfCnpj = "064.690.385-21",
+                            Email = "ana.pereira.X64@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 92792-7718"
+                        },
+                        new
+                        {
+                            IdPessoa = 64,
+                            CpfCnpj = "065.517.443-60",
+                            Email = "bruno.santos.X65@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 99822-7387"
+                        },
+                        new
+                        {
+                            IdPessoa = 65,
+                            CpfCnpj = "066.532.656-57",
+                            Email = "carla.almeida.X66@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Carla",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 91394-3550"
+                        },
+                        new
+                        {
+                            IdPessoa = 66,
+                            CpfCnpj = "067.892.967-38",
+                            Email = "isabela.almeida.X67@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 93152-4673"
+                        },
+                        new
+                        {
+                            IdPessoa = 67,
+                            CpfCnpj = "068.149.844-50",
+                            Email = "isabela.rodrigues.X68@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 98540-8049"
+                        },
+                        new
+                        {
+                            IdPessoa = 68,
+                            CpfCnpj = "069.889.226-65",
+                            Email = "isabela.oliveira.X69@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 96523-5136"
+                        },
+                        new
+                        {
+                            IdPessoa = 69,
+                            CpfCnpj = "070.709.354-42",
+                            Email = "henrique.lima.X70@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 92262-2021"
+                        },
+                        new
+                        {
+                            IdPessoa = 70,
+                            CpfCnpj = "071.561.416-51",
+                            Email = "bruno.lima.X71@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 97164-2385"
+                        },
+                        new
+                        {
+                            IdPessoa = 71,
+                            CpfCnpj = "072.417.832-95",
+                            Email = "gabriela.ferreira.X72@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Gabriela",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 94045-3563"
+                        },
+                        new
+                        {
+                            IdPessoa = 72,
+                            CpfCnpj = "073.597.199-22",
+                            Email = "carla.lima.X73@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Carla",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 99336-4475"
+                        },
+                        new
+                        {
+                            IdPessoa = 73,
+                            CpfCnpj = "074.529.918-48",
+                            Email = "henrique.costa.X74@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 98412-2002"
+                        },
+                        new
+                        {
+                            IdPessoa = 74,
+                            CpfCnpj = "075.712.952-18",
+                            Email = "eduarda.oliveira.X75@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Eduarda",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 93651-7491"
+                        },
+                        new
+                        {
+                            IdPessoa = 75,
+                            CpfCnpj = "076.528.985-23",
+                            Email = "daniel.pereira.X76@email.com",
+                            IdCondominio = 1,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 96664-3363"
+                        },
+                        new
+                        {
+                            IdPessoa = 76,
+                            CpfCnpj = "077.393.694-34",
+                            Email = "eduarda.pereira.X77@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 92573-5358"
+                        },
+                        new
+                        {
+                            IdPessoa = 77,
+                            CpfCnpj = "078.255.301-29",
+                            Email = "ana.santos.X78@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 97544-4284"
+                        },
+                        new
+                        {
+                            IdPessoa = 78,
+                            CpfCnpj = "079.496.134-86",
+                            Email = "isabela.silva.X79@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 91382-2387"
+                        },
+                        new
+                        {
+                            IdPessoa = 79,
+                            CpfCnpj = "080.878.874-13",
+                            Email = "felipe.costa.X80@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 96071-9125"
+                        },
+                        new
+                        {
+                            IdPessoa = 80,
+                            CpfCnpj = "081.212.989-36",
+                            Email = "isabela.silva.X81@email.com",
+                            IdCondominio = 1,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 92112-3423"
+                        },
+                        new
+                        {
+                            IdPessoa = 81,
+                            CpfCnpj = "082.323.239-67",
+                            Email = "ana.santos.Y82@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 96643-4858"
+                        },
+                        new
+                        {
+                            IdPessoa = 82,
+                            CpfCnpj = "083.750.895-60",
+                            Email = "ana.pereira.Y83@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 94206-5384"
+                        },
+                        new
+                        {
+                            IdPessoa = 83,
+                            CpfCnpj = "084.951.362-62",
+                            Email = "felipe.silva.Y84@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 91975-9135"
+                        },
+                        new
+                        {
+                            IdPessoa = 84,
+                            CpfCnpj = "085.819.308-64",
+                            Email = "isabela.lima.Y85@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 96232-2589"
+                        },
+                        new
+                        {
+                            IdPessoa = 85,
+                            CpfCnpj = "086.311.924-63",
+                            Email = "ana.silva.Y86@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 91860-8309"
+                        },
+                        new
+                        {
+                            IdPessoa = 86,
+                            CpfCnpj = "087.894.290-46",
+                            Email = "isabela.santos.Y87@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 97528-5416"
+                        },
+                        new
+                        {
+                            IdPessoa = 87,
+                            CpfCnpj = "088.977.528-28",
+                            Email = "bruno.santos.Y88@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 94740-4248"
+                        },
+                        new
+                        {
+                            IdPessoa = 88,
+                            CpfCnpj = "089.727.738-11",
+                            Email = "ana.santos.Y89@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 94286-3026"
+                        },
+                        new
+                        {
+                            IdPessoa = 89,
+                            CpfCnpj = "090.930.133-14",
+                            Email = "gabriela.lima.Y90@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Gabriela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 93268-1296"
+                        },
+                        new
+                        {
+                            IdPessoa = 90,
+                            CpfCnpj = "091.970.966-33",
+                            Email = "eduarda.lima.Y91@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 97073-6599"
+                        },
+                        new
+                        {
+                            IdPessoa = 91,
+                            CpfCnpj = "092.171.254-44",
+                            Email = "isabela.silva.Y92@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 94719-7217"
+                        },
+                        new
+                        {
+                            IdPessoa = 92,
+                            CpfCnpj = "093.778.463-24",
+                            Email = "daniel.rodrigues.Y93@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 98339-1058"
+                        },
+                        new
+                        {
+                            IdPessoa = 93,
+                            CpfCnpj = "094.286.629-75",
+                            Email = "isabela.pereira.Y94@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 96283-2744"
+                        },
+                        new
+                        {
+                            IdPessoa = 94,
+                            CpfCnpj = "095.257.432-52",
+                            Email = "henrique.almeida.Y95@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 95119-7310"
+                        },
+                        new
+                        {
+                            IdPessoa = 95,
+                            CpfCnpj = "096.561.950-75",
+                            Email = "gabriela.silva.Y96@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Gabriela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 97647-2777"
+                        },
+                        new
+                        {
+                            IdPessoa = 96,
+                            CpfCnpj = "097.583.668-94",
+                            Email = "bruno.costa.Y97@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 95808-4356"
+                        },
+                        new
+                        {
+                            IdPessoa = 97,
+                            CpfCnpj = "098.669.890-48",
+                            Email = "gabriela.santos.Y98@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Gabriela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 91238-6317"
+                        },
+                        new
+                        {
+                            IdPessoa = 98,
+                            CpfCnpj = "099.437.576-17",
+                            Email = "joão.ferreira.Y99@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "João",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 94855-1895"
+                        },
+                        new
+                        {
+                            IdPessoa = 99,
+                            CpfCnpj = "100.820.917-95",
+                            Email = "bruno.almeida.Y100@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 99905-6966"
+                        },
+                        new
+                        {
+                            IdPessoa = 100,
+                            CpfCnpj = "101.511.482-16",
+                            Email = "isabela.oliveira.Y101@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 98279-7805"
+                        },
+                        new
+                        {
+                            IdPessoa = 101,
+                            CpfCnpj = "102.959.799-14",
+                            Email = "joão.costa.Y102@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "João",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 98386-2071"
+                        },
+                        new
+                        {
+                            IdPessoa = 102,
+                            CpfCnpj = "103.540.133-48",
+                            Email = "henrique.pereira.Y103@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 91992-7326"
+                        },
+                        new
+                        {
+                            IdPessoa = 103,
+                            CpfCnpj = "104.474.686-37",
+                            Email = "carla.santos.Y104@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Carla",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 91881-1096"
+                        },
+                        new
+                        {
+                            IdPessoa = 104,
+                            CpfCnpj = "105.749.995-58",
+                            Email = "henrique.ferreira.Y105@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 97388-8279"
+                        },
+                        new
+                        {
+                            IdPessoa = 105,
+                            CpfCnpj = "106.508.423-29",
+                            Email = "joão.santos.Y106@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "João",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 98511-1299"
+                        },
+                        new
+                        {
+                            IdPessoa = 106,
+                            CpfCnpj = "107.775.131-64",
+                            Email = "ana.lima.Y107@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Ana",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 99823-3802"
+                        },
+                        new
+                        {
+                            IdPessoa = 107,
+                            CpfCnpj = "108.884.571-88",
+                            Email = "daniel.souza.Y108@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 99639-6114"
+                        },
+                        new
+                        {
+                            IdPessoa = 108,
+                            CpfCnpj = "109.794.789-73",
+                            Email = "bruno.silva.Y109@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Bruno",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 97708-2832"
+                        },
+                        new
+                        {
+                            IdPessoa = 109,
+                            CpfCnpj = "110.803.556-19",
+                            Email = "joão.oliveira.Y110@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "João",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 93790-8791"
+                        },
+                        new
+                        {
+                            IdPessoa = 110,
+                            CpfCnpj = "111.708.292-34",
+                            Email = "daniel.silva.Y111@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 97027-2398"
+                        },
+                        new
+                        {
+                            IdPessoa = 111,
+                            CpfCnpj = "112.655.731-20",
+                            Email = "henrique.costa.Y112@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 97293-4162"
+                        },
+                        new
+                        {
+                            IdPessoa = 112,
+                            CpfCnpj = "113.524.698-76",
+                            Email = "eduarda.rodrigues.Y113@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Eduarda",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 93164-8392"
+                        },
+                        new
+                        {
+                            IdPessoa = 113,
+                            CpfCnpj = "114.633.555-17",
+                            Email = "bruno.costa.Y114@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Bruno",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 98465-2435"
+                        },
+                        new
+                        {
+                            IdPessoa = 114,
+                            CpfCnpj = "115.573.546-69",
+                            Email = "bruno.almeida.Y115@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Bruno",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 95009-9978"
+                        },
+                        new
+                        {
+                            IdPessoa = 115,
+                            CpfCnpj = "116.379.642-35",
+                            Email = "carla.santos.Y116@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Carla",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 94716-4470"
+                        },
+                        new
+                        {
+                            IdPessoa = 116,
+                            CpfCnpj = "117.157.633-14",
+                            Email = "daniel.santos.Y117@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 98669-5571"
+                        },
+                        new
+                        {
+                            IdPessoa = 117,
+                            CpfCnpj = "118.857.424-16",
+                            Email = "daniel.souza.Y118@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 91399-3075"
+                        },
+                        new
+                        {
+                            IdPessoa = 118,
+                            CpfCnpj = "119.735.267-84",
+                            Email = "daniel.silva.Y119@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 99962-5805"
+                        },
+                        new
+                        {
+                            IdPessoa = 119,
+                            CpfCnpj = "120.284.501-32",
+                            Email = "gabriela.silva.Y120@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Gabriela",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 94183-2328"
+                        },
+                        new
+                        {
+                            IdPessoa = 120,
+                            CpfCnpj = "121.155.513-83",
+                            Email = "gabriela.santos.Y121@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Gabriela",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 94921-7820"
+                        },
+                        new
+                        {
+                            IdPessoa = 121,
+                            CpfCnpj = "122.920.138-96",
+                            Email = "felipe.pereira.Y122@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Felipe",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 96862-8204"
+                        },
+                        new
+                        {
+                            IdPessoa = 122,
+                            CpfCnpj = "123.222.640-45",
+                            Email = "gabriela.costa.Y123@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Gabriela",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 97903-9314"
+                        },
+                        new
+                        {
+                            IdPessoa = 123,
+                            CpfCnpj = "124.475.504-47",
+                            Email = "bruno.costa.Y124@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 98664-7134"
+                        },
+                        new
+                        {
+                            IdPessoa = 124,
+                            CpfCnpj = "125.231.812-54",
+                            Email = "ana.rodrigues.Y125@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 94242-7571"
+                        },
+                        new
+                        {
+                            IdPessoa = 125,
+                            CpfCnpj = "126.910.317-64",
+                            Email = "bruno.ferreira.Y126@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 95253-8424"
+                        },
+                        new
+                        {
+                            IdPessoa = 126,
+                            CpfCnpj = "127.228.875-40",
+                            Email = "felipe.ferreira.Y127@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 97600-1322"
+                        },
+                        new
+                        {
+                            IdPessoa = 127,
+                            CpfCnpj = "128.860.866-62",
+                            Email = "eduarda.silva.Y128@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Silva",
+                            Telefone = "(11) 93013-5882"
+                        },
+                        new
+                        {
+                            IdPessoa = 128,
+                            CpfCnpj = "129.108.469-61",
+                            Email = "felipe.costa.Y129@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Costa",
+                            Telefone = "(11) 91686-5172"
+                        },
+                        new
+                        {
+                            IdPessoa = 129,
+                            CpfCnpj = "130.325.530-35",
+                            Email = "gabriela.ferreira.Y130@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Gabriela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 91632-5595"
+                        },
+                        new
+                        {
+                            IdPessoa = 130,
+                            CpfCnpj = "131.422.812-36",
+                            Email = "joão.oliveira.Y131@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "João",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 91889-6005"
+                        },
+                        new
+                        {
+                            IdPessoa = 131,
+                            CpfCnpj = "132.627.165-20",
+                            Email = "isabela.oliveira.Y132@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 96811-6918"
+                        },
+                        new
+                        {
+                            IdPessoa = 132,
+                            CpfCnpj = "133.944.919-22",
+                            Email = "henrique.souza.Y133@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 92689-6311"
+                        },
+                        new
+                        {
+                            IdPessoa = 133,
+                            CpfCnpj = "134.847.122-45",
+                            Email = "bruno.rodrigues.Y134@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 94252-8959"
+                        },
+                        new
+                        {
+                            IdPessoa = 134,
+                            CpfCnpj = "135.445.147-69",
+                            Email = "ana.rodrigues.Y135@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 95725-5528"
+                        },
+                        new
+                        {
+                            IdPessoa = 135,
+                            CpfCnpj = "136.153.362-21",
+                            Email = "isabela.lima.Y136@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 99876-7740"
+                        },
+                        new
+                        {
+                            IdPessoa = 136,
+                            CpfCnpj = "137.403.518-48",
+                            Email = "daniel.lima.Y137@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 98253-8938"
+                        },
+                        new
+                        {
+                            IdPessoa = 137,
+                            CpfCnpj = "138.609.238-88",
+                            Email = "eduarda.souza.Y138@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 99283-7896"
+                        },
+                        new
+                        {
+                            IdPessoa = 138,
+                            CpfCnpj = "139.790.907-75",
+                            Email = "daniel.pereira.Y139@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 97044-8038"
+                        },
+                        new
+                        {
+                            IdPessoa = 139,
+                            CpfCnpj = "140.117.509-20",
+                            Email = "daniel.oliveira.Y140@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 92389-9579"
+                        },
+                        new
+                        {
+                            IdPessoa = 140,
+                            CpfCnpj = "141.657.110-27",
+                            Email = "isabela.rodrigues.Y141@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = true,
+                            Sindico = false,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 98570-7895"
+                        },
+                        new
+                        {
+                            IdPessoa = 141,
+                            CpfCnpj = "142.602.968-59",
+                            Email = "eduarda.lima.Y142@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 91021-6046"
+                        },
+                        new
+                        {
+                            IdPessoa = 142,
+                            CpfCnpj = "143.908.801-63",
+                            Email = "felipe.rodrigues.Y143@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 97631-5428"
+                        },
+                        new
+                        {
+                            IdPessoa = 143,
+                            CpfCnpj = "144.454.448-38",
+                            Email = "joão.oliveira.Y144@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "João",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 99700-9905"
+                        },
+                        new
+                        {
+                            IdPessoa = 144,
+                            CpfCnpj = "145.109.378-67",
+                            Email = "carla.souza.Y145@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Carla",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 99357-6878"
+                        },
+                        new
+                        {
+                            IdPessoa = 145,
+                            CpfCnpj = "146.228.712-17",
+                            Email = "eduarda.almeida.Y146@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Eduarda",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 91000-8863"
+                        },
+                        new
+                        {
+                            IdPessoa = 146,
+                            CpfCnpj = "147.937.263-69",
+                            Email = "ana.oliveira.Y147@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Ana",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 92992-8187"
+                        },
+                        new
+                        {
+                            IdPessoa = 147,
+                            CpfCnpj = "148.706.563-47",
+                            Email = "daniel.santos.Y148@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Daniel",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Santos",
+                            Telefone = "(11) 95151-8683"
+                        },
+                        new
+                        {
+                            IdPessoa = 148,
+                            CpfCnpj = "149.661.897-87",
+                            Email = "felipe.oliveira.Y149@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Felipe",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 97989-3250"
+                        },
+                        new
+                        {
+                            IdPessoa = 149,
+                            CpfCnpj = "150.689.912-16",
+                            Email = "bruno.pereira.Y150@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 99167-2362"
+                        },
+                        new
+                        {
+                            IdPessoa = 150,
+                            CpfCnpj = "151.189.572-75",
+                            Email = "isabela.ferreira.Y151@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Isabela",
+                            Proprietario = false,
+                            Sindico = true,
+                            Sobrenome = "Ferreira",
+                            Telefone = "(11) 96564-9326"
+                        },
+                        new
+                        {
+                            IdPessoa = 151,
+                            CpfCnpj = "152.284.680-76",
+                            Email = "ana.lima.Y152@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Ana",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 92717-8496"
+                        },
+                        new
+                        {
+                            IdPessoa = 152,
+                            CpfCnpj = "153.813.310-51",
+                            Email = "bruno.souza.Y153@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Bruno",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 98193-8584"
+                        },
+                        new
+                        {
+                            IdPessoa = 153,
+                            CpfCnpj = "154.814.284-29",
+                            Email = "henrique.pereira.Y154@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 96612-8731"
+                        },
+                        new
+                        {
+                            IdPessoa = 154,
+                            CpfCnpj = "155.350.635-37",
+                            Email = "gabriela.oliveira.Y155@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Gabriela",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Oliveira",
+                            Telefone = "(11) 96825-5647"
+                        },
+                        new
+                        {
+                            IdPessoa = 155,
+                            CpfCnpj = "156.990.711-85",
+                            Email = "daniel.pereira.Y156@email.com",
+                            IdCondominio = 2,
+                            Morador = false,
+                            Nome = "Daniel",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Pereira",
+                            Telefone = "(11) 99356-5549"
+                        },
+                        new
+                        {
+                            IdPessoa = 156,
+                            CpfCnpj = "157.316.215-62",
+                            Email = "henrique.lima.Y157@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Lima",
+                            Telefone = "(11) 94752-9792"
+                        },
+                        new
+                        {
+                            IdPessoa = 157,
+                            CpfCnpj = "158.702.645-19",
+                            Email = "carla.rodrigues.Y158@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Carla",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 93777-2330"
+                        },
+                        new
+                        {
+                            IdPessoa = 158,
+                            CpfCnpj = "159.388.561-98",
+                            Email = "carla.souza.Y159@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Carla",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Souza",
+                            Telefone = "(11) 91594-4785"
+                        },
+                        new
+                        {
+                            IdPessoa = 159,
+                            CpfCnpj = "160.144.488-58",
+                            Email = "bruno.almeida.Y160@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Bruno",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Almeida",
+                            Telefone = "(11) 93848-8500"
+                        },
+                        new
+                        {
+                            IdPessoa = 160,
+                            CpfCnpj = "161.597.661-87",
+                            Email = "henrique.rodrigues.Y161@email.com",
+                            IdCondominio = 2,
+                            Morador = true,
+                            Nome = "Henrique",
+                            Proprietario = true,
+                            Sindico = true,
+                            Sobrenome = "Rodrigues",
+                            Telefone = "(11) 94034-9625"
+                        });
+                });
+
             modelBuilder.Entity("TowerFlow.API.Models.Usuario", b =>
                 {
                     b.Property<int>("IdUsuario")
@@ -256,6 +2393,17 @@ namespace TowerFlow.API.Migrations
                             SenhaHash = "$2a$11$9HsZDP9IMz4J49z8eXQIEu0Ll0g1y1eBiFiLovZY5P78/3ufWqSQy",
                             Sobrenome = "Y"
                         });
+                });
+
+            modelBuilder.Entity("TowerFlow.API.Models.Pessoa", b =>
+                {
+                    b.HasOne("TowerFlow.API.Models.Condominio", "Condominio")
+                        .WithMany()
+                        .HasForeignKey("IdCondominio")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Condominio");
                 });
 
             modelBuilder.Entity("TowerFlow.API.Models.Usuario", b =>
